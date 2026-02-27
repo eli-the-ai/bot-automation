@@ -1,0 +1,45 @@
+{
+  "sites": [
+    {
+      "name": "My Website",
+      "url": "https://example.com",
+      "healthEndpoint": "/api/health",
+      "healthApiKey": "",
+      "enabled": true
+    }
+  ],
+  "mode": "health-endpoint",
+  "thresholds": {
+    "disk_percent": 85,
+    "memory_percent": 90,
+    "cpu_percent": 80,
+    "response_time_ms": 3000
+  },
+  "alerts": {
+    "slack": {
+      "enabled": false,
+      "webhookUrl": ""
+    },
+    "email": {
+      "enabled": false,
+      "smtp": {
+        "host": "smtp.gmail.com",
+        "port": 587,
+        "user": "",
+        "pass": ""
+      },
+      "to": ""
+    },
+    "console": {
+      "enabled": true
+    }
+  },
+  "schedule": {
+    "intervalMinutes": 5
+  },
+  "history": {
+    "enabled": true,
+    "maxEntries": 2000,
+    "resultsDir": "../../results"
+  }
+}
