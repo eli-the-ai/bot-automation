@@ -1,0 +1,32 @@
+{
+  "domains": [
+    {
+      "host": "oru.edu",
+      "port": 443,
+      "enabled": true
+    },
+    {
+      "host": "drbillywilsonbooks.com",
+      "port": 443,
+      "enabled": true
+    }
+  ],
+  "thresholds": {
+    "alertDays": 11,
+    "warnDays": 30
+  },
+  "alerts": {
+    "slack": {
+      "enabled": true,
+      "webhookUrl": ""
+    },
+    "console": {
+      "enabled": true
+    }
+  },
+  "history": {
+    "enabled": true,
+    "maxEntries": 2000,
+    "resultsDir": "../../results"
+  }
+}

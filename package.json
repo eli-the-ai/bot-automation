@@ -6,7 +6,8 @@
   "scripts": {
     "monitor": "node bots/disk-resource-monitor/monitor.js",
     "monitor:dry-run": "node bots/disk-resource-monitor/monitor.js --dry-run",
-    "test": "node bots/disk-resource-monitor/monitor.js --dry-run"
+    "ssl": "node bots/ssl-checker/ssl-checker.js",
+    "ssl:dry-run": "node bots/ssl-checker/ssl-checker.js --dry-run"
   },
   "keywords": ["monitoring", "automation", "bots", "devops"],
   "license": "MIT",
