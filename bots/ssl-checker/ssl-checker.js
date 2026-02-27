@@ -14,8 +14,26 @@ const tls = require("tls");
 const fs = require("fs");
 const path = require("path");
 
+// Load .env from project root
+const ENV_PATH = path.resolve(__dirname, "../../.env");
+if (fs.existsSync(ENV_PATH)) {
+  for (const line of fs.readFileSync(ENV_PATH, "utf-8").split("\n")) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith("#")) continue;
+    const eq = trimmed.indexOf("=");
+    if (eq === -1) continue;
+    const key = trimmed.slice(0, eq);
+    const val = trimmed.slice(eq + 1);
+    if (!process.env[key]) process.env[key] = val;
+  }
+}
+
 const CONFIG_PATH = path.join(__dirname, "config.json");
 const config = JSON.parse(fs.readFileSync(CONFIG_PATH, "utf-8"));
+
+// .env takes priority, then config.json
+const SLACK_WEBHOOK_URL =
+  process.env.SLACK_WEBHOOK_URL || config.alerts.slack.webhookUrl;
 
 const isDryRun = process.argv.includes("--dry-run");
 
@@ -120,9 +138,9 @@ function checkCertificate(host, port) {
 // ---------------------------------------------------------------------------
 
 async function sendSlackAlert(message) {
-  if (!config.alerts.slack.enabled || !config.alerts.slack.webhookUrl) return;
+  if (!config.alerts.slack.enabled || !SLACK_WEBHOOK_URL) return;
   const fetch = (await import("node-fetch")).default;
-  await fetch(config.alerts.slack.webhookUrl, {
+  await fetch(SLACK_WEBHOOK_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ text: message }),

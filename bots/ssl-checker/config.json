@@ -12,7 +12,7 @@
     }
   ],
   "thresholds": {
-    "alertDays": 11,
+    "alertDays": 10,
     "warnDays": 30
   },
   "alerts": {
